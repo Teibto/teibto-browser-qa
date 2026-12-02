@@ -391,3 +391,22 @@ the resulting evidence. Do not promote an inferred or unrun condition to `PASS`.
 | The runner accepts a revocation only when every activity matches bsk's expected input type within 5 ms of its expected window | verified | `test_040_own_input_misattributed_*` (0.4 ms skew accepted) and `test_040_revocation_outside_*` (50 ms skew fails as `BSK_EFFECT_UNKNOWN`) |
 | The pair passes the exercised native-dialog and shared-session fixture paths | version-pinned | `qa/issue167/qualification.json`: CLI 0.4.0, Chrome 156, native 100/100 with all 80 dialogs decided by the agent (`dialog_pending` → accept → `operation await`), daemon PID unchanged; runner suites B and C, 8 flows each, with screenshot ownership verified. Suite A retained as FAIL (one unknown-effect click, not re-sent). No destructive ten-case matrix |
 | bsk 0.5.0 `evaluate --unverified` accepts `--context` but refuses `--observation`; `evaluate` cannot see the page's top-level `let`/`const` globals, while an injected inline `<script>` can (#182) | measured, version-pinned | 2026-11-20, bsk 0.5.0, Chrome 157, Windows, shared session: `evaluate --unverified --context C --observation O` → `invalid command parameters`; same call without `--observation` → value returned with `note: ran unverified`; `typeof TOKEN` via evaluate → `ReferenceError`, via injected script → `"string"`. Used by teibto-superagent `tests/e2e_bsk.py` (58/58 on https://teibiq.ai/superagent/). Not re-measured on 0.4.x |
+
+## Field traps from the TEIBOS ERP lane (#184, 2026-09-28 – 2026-12-02)
+
+Observed by one agent lane on Windows while driving a web app through a shared session; moved here from
+that lane's private notes. No fixture or self-test reproduces them yet; each row is `verified` only in the sense
+of seen in the field, with its date. Rows live in `references/engine2-bsk.md` (the bsk 0.4.0 table, §1.1 and §4).
+
+| Claim | Evidence class | Evidence / limit |
+|---|---|---|
+| `emulate --accept-language` without `--ua` exits 1, and a script that ignores the rc measures the real window size | verified | TEIBOS ERP lane, 2026-10-04: every "390 px" state read the same values as 1440×900 |
+| The first `emulate` on a tab just made with `tab create` may not apply | verified (cause inferred) | TEIBOS ERP lane, 2026-11-26: `innerWidth` = real window width three runs in a row; the next viewport in the same tab applied |
+| `screenshot --full-page` can hang so that the session answers `unfinished command` until the daemon's own timeout, and a `session stop` sent meanwhile takes effect ~15 min later | verified | TEIBOS ERP lane, 2026-09-28, observed once; killing the client did not clear it |
+| The update banner of the CLI is printed on stdout, so last-line parsers read it as the result; `--quiet` suppresses it | verified, version-pinned | TEIBOS ERP lane, 2026-09-30, during bsk 0.3.1 → 0.3.2 |
+| `evaluate --json` returns the result under `value`; `tab create --json` returns `tab_id` | verified | TEIBOS ERP lane, 2026-10-20; `scripts/flow-runner.py` already reads `tab_id` |
+| A Chrome launched from a Git Bash `( … & )` subshell dies with the shell; `Start-Process` from PowerShell survives | verified | TEIBOS ERP lane, 2026-10-13, Windows only |
+| `bsk upload` answers "Not allowed" for `--mode input` and `drop` on a QA profile; `DOM.setFileInputFiles` over the browser's own CDP, or a `DataTransfer` set from `evaluate`, reaches the page as a normal change | verified | TEIBOS ERP lane, 2026-10-12 and 2026-11-21; one profile, cause in the extension not established |
+| Opening a `chrome://` page in the Agent Window makes every later action of the session fail with `Page frames cannot be observed (chrome:)` | verified | TEIBOS ERP lane, 2026-12-01; only stopping that (own) session recovered |
+| `tab create` can be refused for over an hour while another lane drives ~20 tabs in the same session; `sync --settle` clears it only briefly | verified (cause inferred) | TEIBOS ERP lane, 2026-12-02; a tab made in a retry loop outside the driver survived three full runs |
+| A peer runner that sends commands without the lease keeps the session busy for tens of minutes and starves lease holders | verified | TEIBOS ERP lane, 2026-10-04: the lease file had no owner; the peer paused after being asked |
