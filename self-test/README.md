@@ -64,6 +64,10 @@ fixture never lands in someone's everyday browser by accident; anything missing 
 never starts the daemon itself and never pipes `bsk` output. Re-run it on every `bsk`, extension, or
 Chrome bump: a changed dialog policy turns it red on purpose so BAS §4.2 is re-decided, not inherited.
 
+**bsk 0.3.x only.** `dialog-test.sh` sends page actions without a `cooperate sync` context, which bsk
+refuses since 0.4.0, so on newer versions it ends red at round 1 whatever the dialog behaviour is. Use
+`shared-pair-dialogs.py` (below) to qualify 0.4.0 and later.
+
 `bash self-test/engine2/runner-test.sh` drives the same fixture through `flow-runner.py --engine bsk`:
 `flow-read.yaml` must end `PASS` with exit 0, and `flow-confirm.yaml` must end `PASS` with a `confirm -> dismiss`
 dialog event: the in-page guard answered NO and the fixture shows `false`. Same `SKIP` conditions as above, plus PyYAML/jsonschema.

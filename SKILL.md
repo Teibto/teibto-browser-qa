@@ -1,12 +1,7 @@
 ---
 name: teibto-browser-qa
 description: >-
-  Drive a real browser through BrowserSkill (bsk) by default and produce evidence-backed QA results,
-  screenshots, user guides, or bug-report PDFs. Use for live smoke/functional/visual/UX checks of
-  generic web apps, Suitelets, APEX pages, forms, grids, and multi-step flows. Not for writing
-  Playwright/Cypress CI suites; NetSuite record-form QA belongs to netsuite-ui-qa-testing, while QA
-  plan/evidence/release-readiness review belongs to teibto-qa-review. Read references/engine2-bsk.md
-  before driving with bsk; references/gotchas.md covers the explicit CDP lane.
+  Drive a real browser through BrowserSkill (bsk) by default; produce evidence-backed QA results, screenshots, user guides, bug-report PDFs. Use for live smoke/functional/visual/UX checks of web apps, Suitelets, APEX pages, forms, grids, multi-step flows. Not for Playwright/Cypress CI suites; NetSuite record-form QA → netsuite-ui-qa-testing; QA plan/evidence/release-readiness review → teibto-qa-review. Read references/engine2-bsk.md first; gotchas.md covers the CDP lane.
 ---
 
 # Browser QA & Docs

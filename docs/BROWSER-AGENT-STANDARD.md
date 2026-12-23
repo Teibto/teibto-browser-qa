@@ -383,7 +383,7 @@ trusted input และคือรัศมีระเบิดของ injec
 
 ข้อเท็จจริงของ `bsk` ตรวจกับ v0.3.0 (`fa953dc`, MIT) และนโยบาย dialog ตรวจซ้ำกับ v0.3.2 (#144) — เป็น `version-pinned`;
 โครงการออกรุ่นถี่และอัปเดตตัวเอง runner จึงไม่ล็อกคู่เวอร์ชัน (#169) แต่บันทึกไว้ในหลักฐานทุก run;
-เมื่อรุ่นเปลี่ยนให้รัน `self-test/engine2/dialog-test.sh`, `runner-test.sh` และ `contention-matrix.py` (สถานะ qualification ใน `references/engine2-bsk.md`).
+เมื่อรุ่นเปลี่ยนให้รัน `self-test/engine2/shared-pair-dialogs.py` (0.4.0 ขึ้นไป; `dialog-test.sh` ใช้ได้เฉพาะ 0.3.x), `runner-test.sh` และ `contention-matrix.py` (สถานะ qualification ใน `references/engine2-bsk.md`).
 
 ### 4.4 เส้นทางอื่นที่ยังเป็นข้อยกเว้น
 
