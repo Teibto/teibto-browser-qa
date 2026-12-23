@@ -70,6 +70,14 @@ class CoopTests(unittest.TestCase):
         self.assertIn("obs-1", sent[0])
         self.assertIn("obs-2", sent[1])                             # never reuse an observation
 
+    def test_observation_changed_is_sent_again_only_when_nothing_ran(self):     # 0.5.0+, #188
+        cli = FakeCli(replies=[refusal("observation_changed", "none"), (0, "{}", "")])
+        self.assertEqual(0, bsk_coop.dispatch(cli, ["evaluate", "1"])[0])
+        self.assertEqual(2, len(cli.actions()))
+        cli = FakeCli(replies=[refusal("observation_changed", "unknown"), (0, "{}", "")])
+        self.assertEqual(1, bsk_coop.dispatch(cli, ["evaluate", "1"])[0])
+        self.assertEqual(1, len(cli.actions()))
+
     def test_unknown_effect_is_never_sent_again(self):
         cli = FakeCli(replies=[refusal("control_context_invalid", "unknown"), (0, "{}", "")])
         self.assertEqual(1, bsk_coop.dispatch(cli, ["click", "--selector", "#login-submit"])[0])
