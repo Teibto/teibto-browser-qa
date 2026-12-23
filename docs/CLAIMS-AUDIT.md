@@ -410,3 +410,16 @@ of seen in the field, with its date. Rows live in `references/engine2-bsk.md` (t
 | Opening a `chrome://` page in the Agent Window makes every later action of the session fail with `Page frames cannot be observed (chrome:)` | verified | TEIBOS ERP lane, 2026-12-01; only stopping that (own) session recovered |
 | `tab create` can be refused for over an hour while another lane drives ~20 tabs in the same session; `sync --settle` clears it only briefly | verified (cause inferred) | TEIBOS ERP lane, 2026-12-02; a tab made in a retry loop outside the driver survived three full runs |
 | A peer runner that sends commands without the lease keeps the session busy for tens of minutes and starves lease holders | verified | TEIBOS ERP lane, 2026-10-04: the lease file had no owner; the peer paused after being asked |
+
+## BrowserSkill 0.7.1 on the agent hosts and pending field traps (#186, 2026-11-21 – 2026-12-23)
+
+Two Linux arm64 hosts, bsk/extension 0.7.1 (protocol 2.1), Chrome for Testing 156, existing shared session.
+
+| Claim | Evidence class | Evidence / limit |
+|---|---|---|
+| The runner works on bsk 0.7.1 | measured, version-pinned | 2026-12-23, both hosts: `runner-test.sh` 2/2, `shared-pair-dialogs.py` 20/20 rounds, `shared-pair-runner.py` all flows PASS; `contention-matrix.py` 10/10 on one host and 9/10 twice on the other |
+| S10 of the contention matrix is intermittent on 0.7.1 | measured (cause unknown) | One host refused the injected `tab close` (rc 3) in 2 of 6 runs, so nothing was interrupted and the run ended PASS; the other host 5/5. The refusal text was not captured |
+| `dialog-test.sh` only qualifies bsk 0.3.x | verified | 0.7.1, both hosts: every click fails at round 1; the same click by hand answers `This action requires the context returned by the latest cooperate sync` |
+| An unpacked extension replaced under the same path keeps its old service worker | verified (A/B) | 2026-12-23, one host: 0.7.1 files at the old path were still kicked as `peer=1.9`; the same files at a new path connected in 2 s, same profile |
+| A foreground daemon exits after 600 s without a browser; `--daemon-idle never` is accepted from 0.7.1 | verified for the exit, upstream-documented for `never` | log `exceeded idle threshold; exiting`, 6,425 supervisor restarts; BrowserSkill PR #915. Staying up past 10 minutes without a browser was not timed here |
+| The 0.5.0 strict observation, 0.6.0 `context_id` and 0.6 frozen-ledger rows | verified | Field observations on 2026-11-21, 2026-12-06 and 2026-12-23; no fixture reproduces them |
