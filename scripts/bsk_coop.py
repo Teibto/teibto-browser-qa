@@ -39,9 +39,11 @@ def needs_context(args: list[str]) -> bool:
 
 def sync_required(text: str) -> bool:
     """A refusal that means "sync again" (0.4.0: cooperation_sync_required; protocol 1.8:
-    control_context_invalid, e.g. "Page interaction coverage changed"). Callers re-send only when
+    control_context_invalid, e.g. "Page interaction coverage changed"; 0.5.0+: observation_changed,
+    the page re-rendered between the sync and the action, #188). Callers re-send only when
     the same reply says `effect_state: none`."""
-    return "cooperation_sync_required" in text or "control_context_invalid" in text
+    return any(reason in text for reason in
+               ("cooperation_sync_required", "control_context_invalid", "observation_changed"))
 
 
 _OBSERVATION_FLAG: bool | None = None

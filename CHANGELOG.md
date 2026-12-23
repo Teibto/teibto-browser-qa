@@ -12,6 +12,12 @@
 
 ### Fixed
 
+- **NetSuite login gate answers 2FA again (#188).** NetSuite does not render the 2FA form while its tab is
+  hidden, and the gate works in a `--no-active` tab, so it never found the code field. The gate now brings
+  its own tab forward before it looks for the field.
+- **A page that re-renders between the sync and the action no longer fails the run (#188).** bsk 0.5.0+
+  refuses that action with `observation_changed` and `effect_state: none`; the runner and the login gate
+  now sync again and re-send it, with the same bound as the other refusals before dispatch.
 - **NetSuite login gate works on BrowserSkill 0.5.0 (#179).** A trusted `bsk fill` on the login form is a
   user gesture, so Chrome autofilled the saved netsuite.com password into both fields; bsk 0.5.0 read
   that as a person typing, revoked the fill and held the tab in `mode: human` for minutes. The gate now

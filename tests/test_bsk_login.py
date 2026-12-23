@@ -87,6 +87,8 @@ class FakeNetSuite:
             self.otp_shown_at = self.clock.now() if self.otp_shown_at is None else self.otp_shown_at
             if self.clock.now() - self.otp_shown_at < self.otp_render_after:
                 return json.dumps({"otp": False})
+            if not self.fronted:                 # a hidden tab never renders the form (#188)
+                return json.dumps({"otp": False})
             return json.dumps({"otp": True, "trust": True, "trust_checked": False, "submit": True})
         if js == login.TRUST_CHECKED_JS:
             return "true"
@@ -201,6 +203,11 @@ class LoginGateTests(unittest.TestCase):
         ns = FakeNetSuite(self.clock, otp=True, otp_render_after=4)
         result = self.gate(ns, env_file=self.env(NS_TOTP_SECRET=SEED)).run()
         self.assertEqual(("READY", "env"), (result["state"], result["via"]))
+
+    def test_totp_tab_is_brought_forward_so_the_form_renders(self):
+        ns = FakeNetSuite(self.clock, otp=True)
+        result = self.gate(ns, env_file=self.env(NS_TOTP_SECRET=SEED)).run()
+        self.assertEqual(("READY", 1), (result["state"], ns.fronted))
 
     def test_totp_waits_out_a_nearly_expired_window(self):
         ns = FakeNetSuite(self.clock, otp=True)

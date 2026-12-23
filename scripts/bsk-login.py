@@ -368,6 +368,8 @@ class Gate:
         return (READY, page) if classify(page) == READY else (f"login แล้วไม่ถึงหน้า classic ({classify(page)})", page)
 
     def answer_otp(self, secret: str) -> tuple[str, dict | None]:
+        # NetSuite does not render the challenge form in a hidden tab, and ours is made --no-active (#188).
+        self.d.bring_to_front()
         # The challenge page renders its form after "Logging in..." (#179): look until it appears.
         for _ in range(OTP_RENDER_SECONDS):
             found = json.loads(self.d.evaluate(TAG_OTP_JS))
